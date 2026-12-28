@@ -302,7 +302,7 @@ namespace TelegramPanel.Infrastructure.Services
                 return (null, null, null, null, null, null, null);
             }
 
-            string url = $"https://api.exchangerate.host/latest?base={baseAsset}&symbols={quoteAsset}&source=ecb";
+            string url = $"https://allratestoday.com/api/compat/exchangerate-host/latest?base={baseAsset}&symbols={quoteAsset}&source=ecb";
             try
             {
                 logger.LogDebug("ExchangeRateHost: Attempting {Url}", url);
@@ -313,7 +313,7 @@ namespace TelegramPanel.Infrastructure.Services
                 if (jsonDoc.RootElement.TryGetProperty("rates", out JsonElement rates) && rates.TryGetProperty(quoteAsset, out JsonElement rateEl) && rateEl.TryGetDecimal(out decimal price) && price != 0)
                 {
                     logger.LogInformation("ExchangeRateHost: Success {Symbol}. Price: {Price}", fullSymbol, price);
-                    return (price, null, null, null, null, "ExchangeRate.host", jsonDoc.RootElement);
+                    return (price, null, null, null, null, "ECB reference rates", jsonDoc.RootElement);
                 }
                 logger.LogWarning("ExchangeRateHost: Could not parse rate for {Symbol} from: {Json}", fullSymbol, jsonDoc.RootElement.ToString());
             }
